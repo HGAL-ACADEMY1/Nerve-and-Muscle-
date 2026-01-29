@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nerve and Muscle Physiology | HGAL Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Theme Setup */
+        :root {
+            --bg-dark: #121212;
+            --bg-gradient-start: #1a1a1a;
+            --bg-gradient-end: #0a0a0a;
+            --text-primary: #e0e0e0;
+            --text-highlight: #4ade80; /* Soft Green for emphasis */
+            --accent-blue: #60a5fa;
+            --chat-bubble-bg: #27272a;
+        }
+
+        body {
+            background: linear-gradient(to bottom, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-primary);
+            font-family: 'Merriweather', serif;
+            font-size: 26px; /* Requested size */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4ade80, #3b82f6);
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typography Tweaks */
+        h1, h2, h3 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+
+        strong {
+            color: var(--text-highlight);
+            font-weight: 700;
+        }
+
+        .highlight-term {
+            color: var(--accent-blue);
+            font-style: italic;
+        }
+
+        /* Button Animation */
+        .vip-btn {
+            background: linear-gradient(45deg, #10b981, #3b82f6);
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite, pulseBtn 2s infinite;
+            transition: transform 0.2s;
+        }
+
+        .vip-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            body {
+                font-size: 20px; /* Slightly smaller for mobile readability */
+                line-height: 1.6;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-3xl mx-auto px-6 py-12 md:py-20 flex flex-col gap-8">
+
+        <!-- Logo Section -->
+        <div class="flex justify-center mb-12 reveal-text">
+            <img src="https://i.imgur.com/eP0BFrd.png" 
+                 alt="HGAL Academy Logo" 
+                 class="w-64 md:w-80 lg:w-[350px] object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+        </div>
+
+        <!-- Introduction -->
+        <div class="reveal-text">
+            <p>
+                Hello there! 👋 Welcome to today's lecture. I hope you're ready to dive into the fascinating world of how our body communicates. It’s like a super-fast internet connection inside of you! 
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                Today, we are going to explore <strong>Nerve and Muscle Physiology</strong>. I want you to imagine your body as a giant robot 🤖. For the robot to move its arms or see things, wires need to send signals from the computer (the brain) to the parts. That’s exactly what we are studying today.
+            </p>
+        </div>
+
+        <!-- Nerves and Functions -->
+        <h2 class="text-3xl md:text-4xl reveal-text">Nerves and Their Functions 🧠</h2>
+
+        <div class="reveal-text">
+            <p>
+                First things first, let's talk about the building blocks. <strong>Nerves</strong> (or Neurons) are the basic structural and functional units of the nervous system. 
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                Think of them as specialized messengers 📩. They are designed to respond to physical and chemical changes (stimuli), carry electrical messages (impulses), and release special chemicals. Because of these busy little cells, you can feel a hot cup of tea ☕, learn a new video game, remember your best friend's birthday, and control your muscles.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                Now, a neuron isn't just a blob. It has three main parts, kind of like a tree 🌳.
+            </p>
+            <ol class="list-decimal pl-6 mt-4 space-y-4">
+                <li>The <strong>Cell Body (Soma)</strong>: This is like the heart of the tree. It’s the enlarged part that holds the nucleus (the brain of the cell).</li>
+                <li><strong>Dendrites</strong>: These look like the branches of the tree extending from the cell body. Their job is to <em>receive</em> messages. They pick up signals and send them toward the cell body.</li>
+                <li>The <strong>Axon</strong>: This is like the long trunk of the tree. It carries messages <em>away</em> from the cell body.</li>
+            </ol>
+        </div>
+
+        <div class="reveal-text">
+            <p class="mt-4">
+                📍 <em>Key Detail:</em> The action starts at a place called the <strong>Axon Hillock</strong> (right where the axon connects to the cell body). This is where the electrical signal, or "Action Potential," is born. Sometimes, the axon has side branches called <em>axon collaterals</em>.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                At the very end of the axon, it splits into terminal branches. These end in little bumps called <strong>synaptic knobs</strong> or <strong>terminal buttons</strong>. This is where the message gets handed off to the next cell. 🤝
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                Okay, let's talk about insulation. You know how electrical wires are wrapped in plastic so the electricity doesn't leak? 🔌 Nerves are similar!
+            </p>
+            <p class="mt-4">
+                Some axons are <strong>Myelinated</strong> (wrapped in insulation) and some are <strong>Unmyelinated</strong> (naked).
+            </p>
+            <p class="mt-4">
+                The wrapping is made of special cells called <strong>Schwann cells</strong>, which create a <strong>Myelin Sheath</strong>. However, this wrapping isn't continuous. There are tiny gaps in the insulation called the <strong>Nodes of Ranvier</strong>. Keep these nodes in mind; they are super important for speed later on! ⚡
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                Okay, let’s now move on to understanding the electricity of the cell...
+            </p>
+        </div>
+
+        <!-- Resting Membrane Potential -->
+        <h2 class="text-3xl md:text-4xl reveal-text">Resting and Action Membrane Potential 🔋</h2>
+
+        <div class="reveal-text">
+            <p>
+                Imagine a battery that isn't being used yet. It has energy stored in it, right? That is exactly what a nerve cell is like when it's resting.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <h3 class="text-2xl text-white mb-2">Resting Membrane Potential (RMP)</h3>
+            <p>
+                When a cell is not transmitting a message, the electrical difference across its wall (membrane) is called the <strong>Resting Membrane Potential (RMP)</strong>.
+            </p>
+            <p class="mt-4">
+                Basically, the inside of the cell is negative ➖ compared to the outside. Why? Because ions (tiny charged particles) are distributed unevenly.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                Here is how the cell sets this up:
+            </p>
+            <ul class="list-disc pl-6 mt-4 space-y-4">
+                <li><strong>Active Transport (The Pump):</strong> Imagine a bouncer at a club. The cell actively pumps <strong>Sodium (Na+)</strong> OUT and pumps <strong>Potassium (K+)</strong> IN. It works hard to keep the concentration of K+ inside the cell 20 times higher than outside! 💪</li>
+                <li><strong>Leaky Doors:</strong> The membrane is "leaky." But it leaks K+ much easier than Na+. Since K+ is high inside, it tries to diffuse out.</li>
+                <li><strong>Trapped Negativity:</strong> Inside the cell, there are big proteins and molecules that are negatively charged. They are too big to leave, so they keep the inside negative.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p class="mt-4">
+                So, the Resting Membrane Potential depends on how permeable the wall is and the chemical/electrical balance. When these forces balance out, we are at equilibrium. ⚖️
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                Now that we understand the resting state, let’s talk about what happens when the nerve wakes up!
+            </p>
+        </div>
+
+        <!-- Action Potential -->
+        <h3 class="text-2xl reveal-text">Action Potential 💥</h3>
+
+        <div class="reveal-text">
+            <p>
+                This is the main event! An <strong>Action Potential</strong> is the sudden voltage change when the cell is stimulated. It’s the "spark" that travels down the nerve.
+            </p>
+            <p class="mt-4">
+                It has a few stages: <strong>Latent period, Depolarisation, Repolarisation, and Hyperpolarisation.</strong>
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                When you zap an axon with a stimulus, there is a tiny delay called the <strong>Latent Period</strong>. This is just the time it takes for the impulse to travel from where you poked it to where you are recording it. ⏱️
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                <strong>1. Depolarisation Stage (The Rush In)</strong> 🚪<br>
+                Suddenly, the membrane opens its doors wide for Sodium (Na+). Tremendous numbers of positive Sodium ions rush INTO the cell. Remember, the inside used to be negative (-90mV). With all these positive guys rushing in, the potential shoots up past zero to become positive! This is called "overshooting."
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                <strong>2. Repolarisation Stage (The Reset)</strong> 🔄<br>
+                Within milliseconds, the Sodium doors close. Now, the Potassium (K+) doors open wider than normal. K+ rushes OUT of the cell. Since K+ is positive, losing it makes the inside of the cell negative again. This brings the voltage back down to resting levels.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                The sharp rise (Sodium in) and rapid fall (Potassium out) is called the <strong>Spike Potential</strong>. 📉
+            </p>
+            <p class="mt-4">
+                After all this excitement, the cell has to clean up. It uses energy (ATP) to pump the Sodium back out and bring the Potassium back in to restore the original balance.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                Let’s now dive into a very cool rule about how nerves handle stimulation...
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <h3 class="text-2xl text-white mb-2">Excitability Changes & All-or-Nothing</h3>
+            <p>
+                Once an action potential starts, the nerve gets stubborn for a moment. This is called the <strong>Refractory Period</strong>.
+            </p>
+            <ul class="list-disc pl-6 mt-4 space-y-4">
+                <li><strong>Absolute Refractory Period:</strong> No matter how hard you scream or push, the nerve <em>cannot</em> fire again. It's busy! 🛑</li>
+                <li><strong>Relative Refractory Period:</strong> The nerve is recovering. It <em>can</em> fire again, but you need a much stronger stimulus than usual to wake it up.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p class="mt-4">
+                <strong>The All-or-Nothing Principle:</strong> 🎲<br>
+                This is super simple. Either the nerve fires completely, or it doesn't fire at all. There is no "half-fire." If conditions are right, the spark travels the whole way. If not, nothing happens.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                Next, we’ll look at how this message actually travels down the wire...
+            </p>
+        </div>
+
+        <!-- Conduction of Impulse -->
+        <h2 class="text-3xl md:text-4xl reveal-text">Conduction of Impulse along Nerve Fibers ⚡</h2>
+
+        <div class="reveal-text">
+            <h3 class="text-2xl text-white mb-2">Non-Myelinated Nerve (Walking) 🚶</h3>
+            <p>
+                In a naked (non-myelinated) nerve, the membrane is positive on the outside and negative on the inside. When the Action Potential happens, the polarity flips.
+            </p>
+            <p class="mt-4">
+                Positive charges flow from the area ahead into the active area (this is called a "current sink"). This triggers the next spot to fire, then the next, then the next. It’s like a line of dominoes falling one by one. The impulse crawls continuously down the axon.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <h3 class="text-2xl text-white mb-2">Myelinated Nerve (Skipping) 🏃💨</h3>
+            <p>
+                Remember that rubber insulation (myelin) we talked about? Electricity cannot flow through the myelin.
+            </p>
+            <p class="mt-4">
+                Instead, the Action Potential <strong>jumps</strong> from one Node of Ranvier (the gap) to the next Node of Ranvier.
+            </p>
+            <p class="mt-4">
+                This jumping is called <strong>Saltatory Conduction</strong>.
+                <br>
+                🐇 <em>Fun fact:</em> Saltatory comes from the Latin word "saltare," which means to hop or dance!
+            </p>
+            <p class="mt-4">
+                Because it jumps, it is much, much faster—up to 50 times faster than unmyelinated fibers!
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                At this point, it’s important to consider what happens when the nerve reaches the muscle...
+            </p>
+        </div>
+
+        <!-- Neuromuscular Transmission -->
+        <h2 class="text-3xl md:text-4xl reveal-text">Neuromuscular Transmission 💪</h2>
+
+        <div class="reveal-text">
+            <p>
+                This is the final destination! The nerve has carried the message all the way to the muscle.
+            </p>
+            <p class="mt-4">
+                As the axon gets close to the muscle, it loses its myelin sheath and splits into "end-feet." These little feet fit into a special depression in the muscle called the <strong>synaptic gutter</strong> or trough.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                There is a tiny gap between the nerve and the muscle called the <strong>Synaptic Cleft</strong>. They don't actually touch! 🚫👈
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                Here is the process:
+            </p>
+            <ol class="list-decimal pl-6 mt-4 space-y-4">
+                <li>Inside the nerve ending, there are mitochondria (power plants) making ATP energy. 🔋</li>
+                <li>This energy is used to make a chemical messenger called <strong>Acetylcholine</strong>.</li>
+                <li>The Acetylcholine is stored in tiny bags called vesicles.</li>
+                <li>When the signal arrives, these bags burst and release Acetylcholine into the gap (synaptic cleft).</li>
+                <li>The muscle has folds (sub-neural clefts) to increase surface area. The Acetylcholine hits the muscle and excites it! ⚡</li>
+            </ol>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                But we can't leave the chemical there forever, or the muscle would cramp. So, an enzyme called <strong>Acetyl Cholinesterase</strong> quickly destroys the Acetylcholine to reset the system. And that is how your brain tells your muscle to move!
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                But wait! telling the muscle to move is one thing. How does it <em>actually</em> contract? Let's now dive into...
+            </p>
+        </div>
+
+        <!-- NEW CONTENT SECTION: Muscle Contraction -->
+        
+        <h2 class="text-3xl md:text-4xl reveal-text">Muscle Contraction 🏋️‍♂️</h2>
+
+        <div class="reveal-text">
+            <p>
+                We have three types of muscle cells in the body, and they are structured based on what they need to do.
+            </p>
+            <ol class="list-decimal pl-6 mt-4 space-y-4">
+                <li><strong>Skeletal Muscle:</strong> As the name implies, these are attached to your bones. When they contract, your skeleton moves! These are controlled by the somatic nervous system, which means they are <strong>voluntary</strong>. You decide when to move them. 👋</li>
+                <li><strong>Smooth Muscle:</strong> These surround hollow organs like your stomach, intestines, bladder, and blood vessels. They are <strong>involuntary</strong> (you don't consciously control them). They either push contents forward (like food in your gut) or regulate flow by squeezing tubes.</li>
+                <li><strong>Cardiac Muscle:</strong> This is the special muscle of the heart ❤️. Its only job is to pump blood. Like smooth muscle, it works automatically.</li>
+            </ol>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                Now that we know the types, let's zoom in on the structure of the Skeletal Muscle...
+            </p>
+        </div>
+
+        <h3 class="text-2xl reveal-text">Skeletal Muscle Structure 🔬</h3>
+
+        <div class="reveal-text">
+            <p>
+                Imagine a skeletal muscle fiber as a giant cylinder. It can be super long—up to 1 foot! 📏
+            </p>
+            <p class="mt-4">
+                If you look under a microscope, you will see a pattern of light and dark bands. Because of these stripes, we call them <strong>Striated Muscles</strong>.
+            </p>
+            <p class="mt-4">
+                Inside the muscle fiber, there are smaller cables running the whole length called <strong>Myofibrils</strong>. These take up most of the space inside the fiber.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                <strong>The Sarcomere: The "Little Muscle"</strong><br>
+                The myofibrils are made of repeating units called <strong>Sarcomeres</strong>. This is the actual functional unit that does the work.
+            </p>
+            <p class="mt-4">
+                Inside each sarcomere, we have two types of filaments (tiny threads):
+            </p>
+            <ul class="list-disc pl-6 mt-4 space-y-4">
+                <li><strong>Thick Filaments:</strong> Made of a protein called <strong>Myosin</strong>.</li>
+                <li><strong>Thin Filaments:</strong> Made of a protein called <strong>Actin</strong>, plus two helpers: <strong>Tropomyosin</strong> and <strong>Troponin</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p class="mt-4">
+                📍 <em>Detail Alert:</em> Troponin isn't just one thing; it has three subunits: Troponin I, Troponin T, and Troponin C. (Remember these for later!)
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <h4 class="text-xl text-white font-bold mt-6 mb-2">The Alphabet Soup of Bands 🔡</h4>
+            <ul class="list-disc pl-6 mt-2 space-y-4">
+                <li><strong>A-Bands (Dark):</strong> This is where the thick myosin filaments are.</li>
+                <li><strong>I-Bands (Light):</strong> This is the lighter region between the dark bands.</li>
+                <li><strong>Z-Lines:</strong> These are the walls/anchors at the ends of the sarcomere. The thin filaments attach here.</li>
+                <li><strong>H-Zone:</strong> A lighter space right in the middle of the dark A-band. Only thick filaments are here.</li>
+                <li><strong>M-Line:</strong> The very center line that holds the thick filaments together so they don't float around.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                Next, let's look at the smooth operators...
+            </p>
+        </div>
+
+        <h3 class="text-2xl reveal-text">Smooth Muscle 🌊</h3>
+
+        <div class="reveal-text">
+            <p>
+                Why is it called "smooth"? Because under the microscope, it has <strong>no stripes</strong> (no striations)! The Actin and Myosin are there, but they aren't arranged in perfect rows like in skeletal muscle.
+            </p>
+            <p class="mt-4">
+                Instead of Z-lines, they have <strong>Dense Bodies</strong> where the filaments attach.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                Smooth muscle comes in two main flavors:
+            </p>
+            <ol class="list-decimal pl-6 mt-4 space-y-4">
+                <li><strong>Multiunit Smooth Muscle (The Solo Players):</strong> Each fiber acts independently. They are controlled mainly by nerves. Examples: The muscles in your eye that focus the lens, or the ones that make your hair stand up (goosebumps). 👁️</li>
+                <li><strong>Visceral / Single Unit (The Team Players):</strong> These fibers are bundled together and connected by <strong>Gap Junctions</strong>. They act as one big sheet (a syncytium). If one contracts, the signal spreads so they all contract together. Examples: Your gut, bile duct, and uterus.</li>
+            </ol>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                And lastly, the heart...
+            </p>
+        </div>
+
+        <h3 class="text-2xl reveal-text">Cardiac Muscle ❤️</h3>
+
+        <div class="reveal-text">
+            <p>
+                Cardiac muscle looks striated like skeletal muscle, but it branches out.
+            </p>
+            <p class="mt-4">
+                The most special feature of cardiac muscle is the <strong>Intercalated Disc</strong>. These are like heavy-duty zippers connecting the cells. They allow the cells to pull on each other without breaking apart.
+            </p>
+            <p class="mt-4">
+                They also have gap junctions that let the electrical "excitation" spread instantly from one cell to the next, so the heart pumps as a single unit.
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                Okay, let’s now move on to the actual mechanics. How does the spark turn into movement?
+            </p>
+        </div>
+
+        <h3 class="text-2xl reveal-text">Excitation-Contraction Coupling ⚡➡️💪</h3>
+
+        <div class="reveal-text">
+            <p>
+                The muscle fiber is very thick, and the electrical signal (Action Potential) travels on the <em>surface</em>. So, how does the signal get deep inside to all the myofibrils?
+            </p>
+            <p class="mt-4">
+                The muscle has a system of tunnels called <strong>Transverse Tubules (T-Tubules)</strong>. These penetrate all the way through the fiber.
+            </p>
+            <p class="mt-4">
+                When the Action Potential goes down a T-Tubule, it triggers the release of <strong>Calcium ions (Ca2+)</strong> in the immediate area. This Calcium is the magic key that starts the contraction! 🔑
+            </p>
+        </div>
+
+        <div class="reveal-text">
+            <p class="text-xl mt-8 mb-4 border-l-4 border-green-500 pl-4">
+                Finally, let's look at the molecular dance that makes muscles shorten...
+            </p>
+        </div>
+
+        <h3 class="text-2xl reveal-text">Molecular Basis of Contraction (The Sliding Filament Theory) 🚣</h3>
+
+        <div class="reveal-text">
+            <p>
+                Think of muscle contraction like rowing a boat.
+            </p>
+            <ul class="list-disc pl-6 mt-4 space-y-4">
+                <li>The Myosin heads are the <strong>oars</strong>.</li>
+                <li>The Actin filament is the <strong>water</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                <strong>The Problem:</strong> In a resting muscle, the Actin is covered by a "bodyguard" protein called <strong>Tropomyosin</strong>. It blocks the Myosin heads from grabbing the Actin.
+            </p>
+            <p class="mt-4">
+                <strong>The Solution (Calcium to the rescue!):</strong>
+            </p>
+            <ol class="list-decimal pl-6 mt-4 space-y-4">
+                <li>The Calcium released from the T-tubules binds to <strong>Troponin C</strong>.</li>
+                <li>This causes the Troponin to change shape and pull the Tropomyosin "bodyguard" out of the way.</li>
+                <li><strong>The Active Site is revealed!</strong> 🔓</li>
+                <li>The Myosin heads grab the Actin.</li>
+                <li>Using energy from <strong>ATP</strong>, the Myosin heads bend and pull the Actin (this is called the <strong>Power Stroke</strong>).</li>
+                <li>The Z-lines are pulled closer together, and the muscle shortens!</li>
+            </ol>
+        </div>
+
+        <div class="reveal-text">
+            <p>
+                And that is exactly how you are able to move, run, and jump!
+            </p>
+        </div>
+
+        <!-- Continuous VIP Section (Ending) -->
+        <div class="reveal-text mt-12 mb-20">
+            <p class="mb-6">
+                That brings us to the end of our journey through Nerve and Muscle Physiology! I hope you now have a clear picture of the electrical and mechanical magic happening inside you right now. 
+            </p>
+            
+            <p class="mb-6 text-xl">
+                🌟 <strong style="color: #fbbf24;">One last thing before you go!</strong> 🌟
+                <br><br>
+                Join our <strong>VIP</strong> if you're yet to, for more study materials and other bonuses (worth #115,000).
+                <br>
+                For more details click below:
+            </p>
+
+            <div class="flex flex-col items-center justify-center gap-4 mt-8">
+                <span class="text-4xl animate-bounce">👇</span>
+                <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn px-10 py-5 rounded-full text-white font-bold text-2xl uppercase tracking-wider no-underline shadow-lg transform hover:scale-105">
+                    Click Here
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Scroll Animation Logic (Intersection Observer)
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.reveal-text');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
